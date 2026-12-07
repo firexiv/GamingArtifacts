@@ -101,7 +101,7 @@ This repository holds several projects, one per folder. Path of Decisions II liv
 | `art/` | Class and ascendancy art (see [art/ARTWORK.md](art/ARTWORK.md)) |
 | `hub-notes.md` | Version history, decisions and workflows |
 | `../.github/workflows/pod2-check-data.yml` | Runs the data check on GitHub |
-| `../.github/workflows/pod2-release.yml` | Makes the release zip when a `pod2-v<version>` tag is pushed |
+| `../.github/workflows/pod2-release.yml` | Makes the GitHub release and its zip for each new app version |
 | `../.github/ISSUE_TEMPLATE/pod2-suggest-build.yml` | The Suggest a build form |
 
 ### Publish your own copy on GitHub
@@ -122,7 +122,7 @@ This repository holds several projects, one per folder. Path of Decisions II liv
 
 1. Bump `APP` in `js/local.js`, `"app"` in `version.json`, and `CACHE` in `sw.js` (so installed copies refresh).
 2. Add a changelog line to `hub-notes.md`, and commit.
-3. Push a tag `pod2-v<version>` (for example `pod2-v0.5`). The **Release** workflow zips this folder and publishes a GitHub release with it, for people who run it from a file.
+3. Commit to `main`. When `"app"` in `version.json` is new, the **Release** workflow zips this folder and publishes the GitHub release `pod2-v<version>` with it, for people who run it from a file.
 
 ## Credits
 

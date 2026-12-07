@@ -1,9 +1,12 @@
-# Path of Decisions II: when a tag pod2-v<version> is pushed, zip the path-of-decisions-ii folder
-# and publish a GitHub release with it, using the changelog line for that version from hub-notes.md.
+# Path of Decisions II: when version.json in path-of-decisions-ii changes on main, make the GitHub release
+# pod2-v<app version> with a zip of the folder, once per app version. Its notes are that version's
+# changelog line from hub-notes.md. Data-only changes find the release already there and stop.
 name: Path of Decisions II · Release
 on:
   push:
-    tags: ['pod2-v*']
+    branches: [main]
+    paths: ['path-of-decisions-ii/version.json', '.github/workflows/pod2-release.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -11,15 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Zip the folder
-        run: |
-          V="${GITHUB_REF_NAME#pod2-v}"
-          echo "V=$V" >> "$GITHUB_ENV"
-          zip -rq "path-of-decisions-ii-v$V.zip" path-of-decisions-ii
-      - name: Publish the release
+      - name: Release this app version once
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          V=$(python3 -c "import json;print(json.load(open('path-of-decisions-ii/version.json'))['app'])")
+          T="pod2-v$V"
+          if gh release view "$T" >/dev/null 2>&1; then echo "$T is out already."; exit 0; fi
+          zip -rq "path-of-decisions-ii-v$V.zip" path-of-decisions-ii
           LINE=$(grep -m1 "^- v$V " path-of-decisions-ii/hub-notes.md | sed 's/^- //' || true)
           NOTES=$(printf '%s\n\nOnline: https://%s.github.io/%s/path-of-decisions-ii/\n\nTo run it from a file: download the zip below, unzip it, and open index.html.' "$LINE" "${GITHUB_REPOSITORY_OWNER}" "${GITHUB_REPOSITORY#*/}")
-          gh release create "$GITHUB_REF_NAME" "path-of-decisions-ii-v$V.zip" --title "Path of Decisions II v$V" --notes "$NOTES"
+          gh release create "$T" "path-of-decisions-ii-v$V.zip" --target "$GITHUB_SHA" --title "Path of Decisions II v$V" --notes "$NOTES"
