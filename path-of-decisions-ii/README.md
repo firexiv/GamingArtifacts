@@ -13,11 +13,19 @@ A Path of Exile 2 build planner and character tracker. Free and fan-made. Not af
 
 ## Your data
 
-Everything you enter stays in your browser. Nothing is uploaded. Use **Settings › Backup** now and then to save a copy, and **Restore** to bring it to another device.
+Everything you enter stays in your browser. Nothing is uploaded. Clearing your browser data clears it too, so press **Backup** at the bottom of any screen now and then to save a copy. **Settings › Restore** brings it back, or onto another device.
 
 ## Your own AI (optional)
 
 Connect Claude or another AI in **Settings › AI** and it writes character names and researches builds for you. Step-by-step help is in [ai-setup](ai-setup/README.md).
+
+## How I made it
+
+I'm not a developer. I built this with Claude, Anthropic's AI, over a few weeks: I described what I wanted, tried each version, and sent back what was wrong until it worked the way I play. Claude wrote the code. I made the calls on what it does and how it looks.
+
+- **Open code.** Plain HTML, CSS and JavaScript in [app](app/). No build step, no server, no trackers. Read it before you run it if you like.
+- **Sourced data.** Classes, ascendancies, builds and play rates come from poe.ninja, the PoE2 wiki and guide sites. Each one shows its source and the date it was checked. Builds link to their creators; no guide text is copied.
+- **Art.** Class and ascendancy art is Grinding Gear Games'. The header painting is AI-generated. The map and icons are drawn in code.
 
 ## Support
 

@@ -23,8 +23,8 @@ def _find_app():
 
 
 ROOT = _find_app()
-DATA_VERSION = "2026.12.06.2"
-DATA_AT = "2026-12-06"
+DATA_VERSION = "2026.12.07.1"
+DATA_AT = "2026-12-07"
 FR = "forbiddenrites"
 
 # ---------------------------------------------------------------- classes
@@ -104,12 +104,10 @@ CASTLE = {"a": "hdr-1584.webp", "s": "hdr-800.webp", "pos": "68% 24%", "credit":
 leagues = {
  "conquerors": {"name": "Conquerors of Wraeclast", "patch": "1.0", "ninja": "", "order": 6, "status": "upcoming", "start": "2026-12-11",
    "banner": CASTLE,
-   "progress": {"at": "2026-12-06", "challenges": [], "rewards": [],
-     "pinnacles": pin([("arbiter-of-ash", "The Arbiter of Ash", "Fortress · Burning Monolith"),
-                       ("vampire", "Vampire Boss [Placeholder]", "League vampire storyline")]),
-     "note": "Placeholder until the 1.0 patch notes. Pinnacles from 0.5 onward carry over; their 1.0 locations are unconfirmed. The vampire entry stands in for the league's vampire storyline.",
-     "src": [{"name": "Timesaver (0.5 Arbiter of Ash)", "url": "https://timesaver.gg/blog/poe2-arbiter-of-ash-guide"},
-             {"name": "PoE Vault (1.0 vampire storyline)", "url": "https://www.poe-vault.com/poe2/news/path-of-exile-2-1-0-finishes-the-campaign-and-lets-players-siege-100-castles"}]}},
+   "progress": {"at": "2026-12-07", "challenges": [], "rewards": [],
+     "pinnacles": pin([("arbiter-of-ash", "The Arbiter of Ash", "Fortress · Burning Monolith")]),
+     "note": "Until the 1.0 patch notes. Pinnacles from 0.5 onward carry over; their 1.0 locations are unconfirmed. New 1.0 pinnacles are added once confirmed.",
+     "src": [{"name": "Timesaver (0.5 Arbiter of Ash)", "url": "https://timesaver.gg/blog/poe2-arbiter-of-ash-guide"}]}},
  FR: {"name": "Forbidden Rites", "patch": "0.5.5", "ninja": "forbiddenrites", "order": 5, "status": "ended", "demo": True,
    "progress": {"at": "2026-12-06", "pinnacles": pin(PIN_FR),
      "challenges": [{"id": i, "name": n, "req": r} for i, n, r in CH_FR],
@@ -483,7 +481,7 @@ for k, (f, pos) in ART_ASC.items():
 meta = {
  "settings": {"defaultLeague": "conquerors", "league": "Conquerors of Wraeclast", "patch": "1.0.0", "patchDate": "2026-12-11", "prelaunch": True, "checkedAt": "2026-12-04"},
  "art": ART,
- "data": {"version": DATA_VERSION, "at": DATA_AT, "notes": "Header credit corrected. Builds and numbers are the same as 2026.12.06.1: 1.0 pre-launch classes and league, plus the 0.5.5 demo league."},
+ "data": {"version": DATA_VERSION, "at": DATA_AT, "notes": "Removed the placeholder 1.0 pinnacle. Builds and numbers are the same as 2026.12.06.2: 1.0 pre-launch classes and league, plus the 0.5.5 demo league."},
 }
 
 # Format 2: a small core (meta, leagues, classes) plus one pack per league (builds, ladder, supports),

@@ -1,5 +1,5 @@
 {
-  "app": "0.4.1",
-  "data": "2026.12.06.2",
-  "notes": "Tidier download: open \"Path of Decisions II.html\", with the app in its own folder. A one-file version comes with each release."
+  "app": "0.8",
+  "data": "2026.12.07.1",
+  "notes": "QA build before 0.9. Tidier look, a gentler light theme, the 0.5.5 data stays browsable after Start with 1.0, and Backup is in the footer."
 }

@@ -6,7 +6,7 @@
    db.collection(name).onSnapshot(cb) and db.doc('col/id').set|update|delete(). */
 (function () {
   'use strict';
-  const APP = '0.4.1';
+  const APP = '0.8';
   const FORMAT = 1;                      // save-file format; bump with a migration when it changes
   const DATA_FORMAT = 2;                 // newest data format this app reads (2 = core + league packs)
   const KEY = 'pd2-user', AIKEY = 'pd2-aicfg', REMOTEKEY = 'pd2-remote';
@@ -449,7 +449,8 @@
     const j = await http(b + '/chat/completions', { method: 'POST', headers: h, body: JSON.stringify(body) });
     return (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
   }
-  async function models(c) {
+  // strict: let a network or key error through instead of an empty list
+  async function models(c, strict) {
     try {
       if (c.mode === 'anthropic') {
         if (!c.key) return [];
@@ -460,7 +461,7 @@
       const h = {}; if (c.key) h.authorization = 'Bearer ' + c.key;
       const j = await http(b + '/models', { headers: h });
       return [...new Set((j.data || j.models || []).map(m => m && (m.id || m.name)).filter(Boolean))].sort();
-    } catch (e) { return []; }
+    } catch (e) { if (strict) throw e; return []; }
   }
 
   /* ---------- research with the visitor's own AI (needs web search: a Claude key or OpenRouter) ---------- */
@@ -619,8 +620,19 @@
     },
     // Test a setup before saving it: lists models where the service allows, then sends one tiny request.
     async test(c) {
-      const list = await models(c);
-      if (c.mode !== 'anthropic' && !c.model) return { ok: false, code: 'no_model', models: list };
+      let list = [], lerr = null;
+      try { list = await models(c, true); } catch (e) { lerr = e; }
+      if (c.mode !== 'anthropic' && !c.model) {
+        // nothing listed because the service is off, blocked or refused the key: say that, not "add a model"
+        if (lerr && (lerr.code === 'network' || lerr.code === 'bad_key')) return { ok: false, code: lerr.code, msg: lerr.message, detail: lerr.detail || '', models: [] };
+        // OpenRouter lists models without a key, so check the key before saying it's connected
+        if (c.prov === 'openrouter') {
+          if (!c.key) return { ok: false, code: 'bad_key', msg: 'No key set.', models: list };
+          try { await http(baseOf(c) + '/key', { headers: { authorization: 'Bearer ' + c.key } }); }
+          catch (e) { return { ok: false, code: e.code || 'http', msg: e.message, detail: e.detail || '', models: list }; }
+        }
+        return { ok: false, code: 'no_model', models: list };
+      }
       try { await ask(c, 'Reply with the single word OK.', 16); return { ok: true, models: list, msg: 'Connected. ' + (c.model || CLAUDE_MODEL) + ' answered.' }; }
       catch (e) { return { ok: false, code: e.code || 'http', msg: e.message, detail: e.detail || '', models: list }; }
     },
