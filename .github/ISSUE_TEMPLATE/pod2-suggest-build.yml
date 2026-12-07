@@ -1,0 +1,28 @@
+name: "Path of Decisions II: suggest a build"
+description: A guide or video worth adding to Path of Decisions II.
+title: "Build suggestion"
+labels: ["path-of-decisions-ii"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The guide or video. Maxroll, Mobalytics, poe.ninja, YouTube and other reputable guide sites are welcome.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: league
+    attributes:
+      label: League or patch
+      placeholder: Conquerors of Wraeclast
+  - type: input
+    id: class
+    attributes:
+      label: Class and ascendancy
+      placeholder: Sorceress · Chronomancer
+  - type: textarea
+    id: notes
+    attributes:
+      label: Why it's worth adding
+      description: Optional. What it does well, who it suits.
