@@ -1,0 +1,25 @@
+# Path of Decisions II: when a tag pod2-v<version> is pushed, zip the path-of-decisions-ii folder
+# and publish a GitHub release with it, using the changelog line for that version from hub-notes.md.
+name: Path of Decisions II · Release
+on:
+  push:
+    tags: ['pod2-v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the folder
+        run: |
+          V="${GITHUB_REF_NAME#pod2-v}"
+          echo "V=$V" >> "$GITHUB_ENV"
+          zip -rq "path-of-decisions-ii-v$V.zip" path-of-decisions-ii
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LINE=$(grep -m1 "^- v$V " path-of-decisions-ii/hub-notes.md | sed 's/^- //' || true)
+          NOTES=$(printf '%s\n\nOnline: https://%s.github.io/%s/path-of-decisions-ii/\n\nTo run it from a file: download the zip below, unzip it, and open index.html.' "$LINE" "${GITHUB_REPOSITORY_OWNER}" "${GITHUB_REPOSITORY#*/}")
+          gh release create "$GITHUB_REF_NAME" "path-of-decisions-ii-v$V.zip" --title "Path of Decisions II v$V" --notes "$NOTES"

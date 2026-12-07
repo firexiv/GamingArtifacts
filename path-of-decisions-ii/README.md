@@ -101,13 +101,14 @@ This repository holds several projects, one per folder. Path of Decisions II liv
 | `art/` | Class and ascendancy art (see [art/ARTWORK.md](art/ARTWORK.md)) |
 | `hub-notes.md` | Version history, decisions and workflows |
 | `../.github/workflows/pod2-check-data.yml` | Runs the data check on GitHub |
+| `../.github/workflows/pod2-release.yml` | Makes the release zip when a `pod2-v<version>` tag is pushed |
 | `../.github/ISSUE_TEMPLATE/pod2-suggest-build.yml` | The Suggest a build form |
 
 ### Publish your own copy on GitHub
 
 1. Create a public repository. Put the hub's files either at the top of it, or in a folder.
 2. Open `config.js`, set `repo: 'your-name/your-repo'`, and set `dir` to the folder name (or `''` if the files sit at the top). Add `tipUrl` if you have a support page. If you share a copy of the hub inside Claude, put its claude.ai link in `claudeUrl`; Settings › AI then offers **Open in Claude**.
-3. Copy the two files from `.github/` to the top of the repository and fix the folder name in them (or remove it if the files sit at the top).
+3. Copy the files from `.github/` to the top of the repository and fix the folder name in them (or remove it if the files sit at the top).
 4. To get a web link: repository **Settings › Pages**, set **Source** to *Deploy from a branch*, pick `main` and `/ (root)`, and save. The link appears at the top of that page after a minute or two.
 
 ### Release new data
@@ -121,7 +122,7 @@ This repository holds several projects, one per folder. Path of Decisions II liv
 
 1. Bump `APP` in `js/local.js`, `"app"` in `version.json`, and `CACHE` in `sw.js` (so installed copies refresh).
 2. Add a changelog line to `hub-notes.md`, and commit.
-3. Make a GitHub release tagged `pod2-v<version>` with a zip of this folder attached, for people who run it from a file.
+3. Push a tag `pod2-v<version>` (for example `pod2-v0.5`). The **Release** workflow zips this folder and publishes a GitHub release with it, for people who run it from a file.
 
 ## Credits
 
