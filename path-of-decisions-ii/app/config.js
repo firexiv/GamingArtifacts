@@ -5,8 +5,10 @@ window.PD2_CONFIG = {
   // Suggest a build and the Feedback link.
   repo: 'firexiv/GamingArtifacts',
   branch: 'main',
-  // The folder inside the repository that holds the hub. Leave empty if the hub sits at the top of its own repository.
+  // The project's folder inside the repository ('' if it sits at the top of its own repository),
+  // and the folder inside that which holds the app (this file's folder).
   dir: 'path-of-decisions-ii',
+  appDir: 'app',
   // Optional tip or support link, for example a Ko-fi page.
   tipUrl: 'https://ko-fi.com/firexiv',
   tipLabel: 'Support',

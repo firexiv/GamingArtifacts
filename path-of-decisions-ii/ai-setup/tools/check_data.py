@@ -12,7 +12,22 @@ Warnings are printed but don't fail the check.
 import json, os, re, sys
 from datetime import date
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def _find_app():
+    """The app folder: the one holding data/hub-data.js. Works from ai-setup/tools in a copy of the
+    project folder (../../app), from older flat copies, or with the folder given as the first argument."""
+    import sys as _s
+    if len(_s.argv) > 1 and os.path.isfile(os.path.join(_s.argv[1], 'data', 'hub-data.js')):
+        return os.path.abspath(_s.argv[1])
+    d = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(5):
+        for c in (os.path.join(d, 'app'), d):
+            if os.path.isfile(os.path.join(c, 'data', 'hub-data.js')):
+                return c
+        d = os.path.dirname(d)
+    _s.exit('Could not find the app folder (the one with data/hub-data.js). Give its path: python3 check_data.py path/to/app')
+
+
+ROOT = _find_app()
 APP_DATA_FORMAT = 2
 errors, warnings = [], []
 err = lambda m: errors.append(m)
@@ -246,8 +261,8 @@ def main():
         v = json.loads(read('version.json'))
         if str(v.get('data')) != str(base.get('version')):
             err(f'version.json says data {v.get("data")}; hub-data.js is {base.get("version")}. The update check compares these.')
-        if not re.match(r'^\d+\.\d+$', str(v.get('app', ''))):
-            err(f'version.json: app "{v.get("app")}" should look like 0.2.')
+        if not re.match(r'^\d+\.\d+(\.\d+)?$', str(v.get('app', ''))):
+            err(f'version.json: app "{v.get("app")}" should look like 0.4 or 0.4.1.')
     except (OSError, json.JSONDecodeError):
         err('version.json is missing or not valid JSON.')
     return report(base)

@@ -1,11 +1,11 @@
-# Path of Decisions II: when version.json in path-of-decisions-ii changes on main, make the GitHub release
-# pod2-v<app version> with a zip of the folder, once per app version. Its notes are that version's
-# changelog line from hub-notes.md. Data-only changes find the release already there and stop.
+# Path of Decisions II: when app/version.json changes on main, make the GitHub release pod2-v<app version>
+# with the one-file copy and a zip of the project folder, once per app version. Its notes are that
+# version's changelog line from ai-setup/hub-notes.md. Data-only changes find the release already there and stop.
 name: Path of Decisions II · Release
 on:
   push:
     branches: [main]
-    paths: ['path-of-decisions-ii/version.json', '.github/workflows/pod2-release.yml']
+    paths: ['path-of-decisions-ii/app/version.json', '.github/workflows/pod2-release.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,14 +14,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Release this app version once
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          V=$(python3 -c "import json;print(json.load(open('path-of-decisions-ii/version.json'))['app'])")
+          P=path-of-decisions-ii
+          V=$(python3 -c "import json;print(json.load(open('$P/app/version.json'))['app'])")
           T="pod2-v$V"
           if gh release view "$T" >/dev/null 2>&1; then echo "$T is out already."; exit 0; fi
-          zip -rq "path-of-decisions-ii-v$V.zip" path-of-decisions-ii
-          LINE=$(grep -m1 "^- v$V " path-of-decisions-ii/hub-notes.md | sed 's/^- //' || true)
-          NOTES=$(printf '%s\n\nOnline: https://%s.github.io/%s/path-of-decisions-ii/\n\nTo run it from a file: download the zip below, unzip it, and open index.html.' "$LINE" "${GITHUB_REPOSITORY_OWNER}" "${GITHUB_REPOSITORY#*/}")
-          gh release create "$T" "path-of-decisions-ii-v$V.zip" --target "$GITHUB_SHA" --title "Path of Decisions II v$V" --notes "$NOTES"
+          python3 "$P/ai-setup/tools/check_data.py" "$P/app"
+          python3 "$P/ai-setup/tools/build_single.py" "$P/app" "Path-of-Decisions-II-v$V.html"
+          zip -rq "path-of-decisions-ii-v$V.zip" "$P"
+          LINE=$(grep -m1 "^- v$V " "$P/ai-setup/hub-notes.md" | sed 's/^- //' || true)
+          NOTES=$(printf '%s\n\nOnline: https://%s.github.io/%s/%s/app/\n\nOn your computer: download Path-of-Decisions-II-v%s.html below and double-click it. (The zip holds the whole project folder.)' "$LINE" "${GITHUB_REPOSITORY_OWNER}" "${GITHUB_REPOSITORY#*/}" "$P" "$V")
+          gh release create "$T" "Path-of-Decisions-II-v$V.html" "path-of-decisions-ii-v$V.zip" --target "$GITHUB_SHA" --title "Path of Decisions II v$V" --notes "$NOTES"

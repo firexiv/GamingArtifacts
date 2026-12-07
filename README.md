@@ -4,4 +4,4 @@ Fan-made gaming tools, one project per folder. Not affiliated with or endorsed b
 
 | Project | What it is | Open |
 |---|---|---|
-| [Path of Decisions II](path-of-decisions-ii/) | Path of Exile 2 build planner and character tracker | [firexiv.github.io/GamingArtifacts/path-of-decisions-ii](https://firexiv.github.io/GamingArtifacts/path-of-decisions-ii/) |
+| [Path of Decisions II](path-of-decisions-ii/) | Path of Exile 2 build planner and character tracker | [Open it](https://firexiv.github.io/GamingArtifacts/path-of-decisions-ii/app/) |

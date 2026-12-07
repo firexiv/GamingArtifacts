@@ -6,18 +6,22 @@
    db.collection(name).onSnapshot(cb) and db.doc('col/id').set|update|delete(). */
 (function () {
   'use strict';
-  const APP = '0.4';
+  const APP = '0.4.1';
   const FORMAT = 1;                      // save-file format; bump with a migration when it changes
   const DATA_FORMAT = 2;                 // newest data format this app reads (2 = core + league packs)
   const KEY = 'pd2-user', AIKEY = 'pd2-aicfg', REMOTEKEY = 'pd2-remote';
   const USERCOLS = ['profiles', 'groups', 'chars', 'people', 'goals', 'journal', 'progress', 'requests'];
   const PACKCOLS = ['builds', 'ladder', 'supports'];
-  const CFG = Object.assign({ repo: '', branch: 'main', dir: '', tipUrl: '', tipLabel: 'Support', claudeUrl: '' }, window.PD2_CONFIG || {});
+  const CFG = Object.assign({ repo: '', branch: 'main', dir: '', appDir: '', tipUrl: '', tipLabel: 'Support', claudeUrl: '' }, window.PD2_CONFIG || {});
   const REPO = /^[\w.-]+\/[\w.-]+$/.test(CFG.repo || '') ? CFG.repo : '';
   const BRANCH = /^[\w.\/-]+$/.test(CFG.branch || '') ? CFG.branch : 'main';
-  // the folder inside the repository that holds the hub ('' when it sits at the top)
-  const DIR = /^[\w.-]+(\/[\w.-]+)*$/.test(CFG.dir || '') && !/(^|\/)\.\.?(\/|$)/.test(CFG.dir) ? CFG.dir : '';
-  const SUB = p => (DIR ? DIR + '/' : '') + (p || '');
+  // the project's folder inside the repository ('' when it sits at the top), and the app's folder inside that
+  const okDir = d => /^[\w.-]+(\/[\w.-]+)*$/.test(d || '') && !/(^|\/)\.\.?(\/|$)/.test(d) ? d : '';
+  const DIR = okDir(CFG.dir), APPDIR = okDir(CFG.appDir);
+  const SUB = p => (DIR ? DIR + '/' : '') + (p || '');          // a file in the project folder
+  const APPSUB = p => SUB((APPDIR ? APPDIR + '/' : '') + (p || '')); // a file the app loads
+  // the one-file copy carries its league packs inside the page
+  const INLINE = (window.PD2_INLINE_PACKS && typeof window.PD2_INLINE_PACKS === 'object') ? window.PD2_INLINE_PACKS : null;
   // inside a Claude artifact view: no outside requests there, so no update checks
   const inClaude = () => { try { return !!(window.claude && typeof window.claude.use === 'function') || /(^|\.)(claude\.ai|claudeusercontent\.com)$/i.test(location.hostname); } catch (e) { return false; } };
 
@@ -243,7 +247,7 @@
   }
 
   /* ---------- updates from the repo ---------- */
-  const rawUrl = p => REPO ? `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${SUB(p)}` : '';
+  const rawUrl = p => REPO ? `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${APPSUB(p)}` : '';
   async function getText(u) {
     const ctl = typeof AbortController === 'function' ? new AbortController() : null;
     const t = ctl ? setTimeout(() => ctl.abort(), 15000) : 0;
@@ -293,6 +297,7 @@
     pending[id] = (async () => {
       let p = null;
       try { const c = await idb.get('pack:' + id); if (okPack(c) && vcmp(c.version, info.version) >= 0) p = c; } catch (e) { /* use the file */ }
+      if (!p && INLINE && okPack(INLINE[id]) && INLINE[id].league === id) p = INLINE[id];
       if (!p && /^[\w./-]+\.js$/.test(info.file || '') && !/\.\./.test(info.file)) p = await injectPack(id, info.file);
       delete pending[id];
       if (!p) return false;
