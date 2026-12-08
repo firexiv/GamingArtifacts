@@ -28,6 +28,7 @@ jobs:
           python3 "$P/ai-setup/tools/check_data.py" "$P/app"
           python3 "$P/ai-setup/tools/build_single.py" "$P/app" "Path-of-Decisions-II-v$V.html"
           zip -rq "path-of-decisions-ii-v$V.zip" "$P"
-          LINE=$(grep -m1 "^- v$V " "$P/ai-setup/hub-notes.md" | sed 's/^- //' || true)
-          NOTES=$(printf '%s\n\nOnline: https://%s.github.io/%s/%s/app/\n\nOn your computer: download Path-of-Decisions-II-v%s.html below and double-click it. (The zip holds the whole project folder.)' "$LINE" "${GITHUB_REPOSITORY_OWNER}" "${GITHUB_REPOSITORY#*/}" "$P" "$V")
+          LINE=$(grep -m1 "^- v$V " "$P/ai-setup/hub-notes.md" | sed -E 's/^- v[^ ]+ [0-9-]+: //' || true)
+          SITE="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/$P/app/"
+          NOTES=$(printf '%s\n\n### How to open it\n- **Online:** %s (nothing to install)\n- **On your computer:** download **Path-of-Decisions-II-v%s.html** below and double-click it. One file, nothing to unzip.\n- **On your phone:** open it online, then choose Add to Home Screen.\n\nYour notes stay in your browser. Press **Backup** at the bottom of the app now and then to keep a copy.\n\nThe .zip is the whole project folder, for tinkering. You don'"'"'t need it, or the Source code files GitHub adds.' "$LINE" "$SITE" "$V")
           gh release create "$T" "Path-of-Decisions-II-v$V.html" "path-of-decisions-ii-v$V.zip" --target "$GITHUB_SHA" --title "Path of Decisions II v$V" --notes "$NOTES"

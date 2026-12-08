@@ -8,7 +8,7 @@ A Path of Exile 2 build planner and character tracker. Free and fan-made. Not af
 
 1. **Online:** open the link above. Nothing to install.
    **On your computer:** open [Releases](https://github.com/firexiv/GamingArtifacts/releases), pick the newest **Path of Decisions II**, and download `Path-of-Decisions-II-v….html`. Double-click it to open. It's one file; nothing to unzip.
-2. Look around the demo, then press **Start with 1.0** to set up your own profile.
+2. Look around the demo (it uses 0.5.5 data), then press **Start with 1.0** to set up your own profile. 1.0 builds and play rates arrive as an in-app update after the 1.0 launch.
 3. **On your phone:** open it online, then choose **Add to Home Screen** in your browser's menu. It then opens like an app and works offline.
 
 ## Your data

@@ -6,7 +6,7 @@
    db.collection(name).onSnapshot(cb) and db.doc('col/id').set|update|delete(). */
 (function () {
   'use strict';
-  const APP = '0.8';
+  const APP = '0.9';
   const FORMAT = 1;                      // save-file format; bump with a migration when it changes
   const DATA_FORMAT = 2;                 // newest data format this app reads (2 = core + league packs)
   const KEY = 'pd2-user', AIKEY = 'pd2-aicfg', REMOTEKEY = 'pd2-remote';

@@ -1,7 +1,7 @@
 /* Path of Decisions II · offline support.
    The page shell, data, fonts and art are kept on the device after the first visit.
    Pages and data refresh in the background, so a new version shows on the next open. */
-const CACHE = 'pd2-v0.8';
+const CACHE = 'pd2-v0.9';
 const SHELL = ['./', './index.html', './config.js', './js/local.js', './data/hub-data.js', './data/demo.js', './fonts/fonts.css', './manifest.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

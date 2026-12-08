@@ -1,5 +1,5 @@
 {
-  "app": "0.8",
+  "app": "0.9",
   "data": "2026.12.07.1",
-  "notes": "QA build before 0.9. Tidier look, a gentler light theme, the 0.5.5 data stays browsable after Start with 1.0, and Backup is in the footer."
+  "notes": "Pre-MVP. Ready to plan for 1.0: 1.0 builds and play rates arrive as an update after launch."
 }
